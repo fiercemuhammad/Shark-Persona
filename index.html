@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shark Persona — Marine Temperament Assessment</title>
+  <meta name="description" content="A scientifically grounded personality assessment pairing how you think, lead, and adapt with real shark species — including a rare 1-in-100 abyssal discovery.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Ccircle cx='18' cy='18' r='17' fill='%23071220'/%3E%3Cpath d='M9 23.5C13 22 15.5 15.5 19.5 9.5C19.8 14.2 21.8 19.5 27 23.5Z' fill='%2342AEAF'/%3E%3C/svg%3E">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a href="index.html" class="brand" aria-label="Shark Persona home">
+      <svg class="brand__mark" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="18" cy="18" r="16" stroke="currentColor" stroke-width="1.25" opacity="0.5"/>
+        <path d="M9 23.5C13 22 15.5 15.5 19.5 9.5C19.8 14.2 21.8 19.5 27 23.5C22.2 22.4 14.8 22.4 9 23.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+        <path d="M8 26.5C12.5 25.2 23.5 25.2 28 26.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity="0.7"/>
+      </svg>
+      <span class="brand__text">
+        <span class="brand__name">Shark Persona</span>
+        <span class="brand__sub">Marine Field Study</span>
+      </span>
+    </a>
+
+    <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="siteNav">
+      <span class="nav-toggle__bars" aria-hidden="true"><span></span><span></span><span></span></span>
+      Menu
+    </button>
+
+    <nav class="site-nav" id="siteNav" aria-label="Primary navigation">
+      <a href="index.html" aria-current="page">Overview</a>
+      <a href="pages/encyclopedia.html">Encyclopedia</a>
+      <a href="pages/history.html">Logbook</a>
+      <a href="pages/quiz.html" class="nav-cta">Take Assessment</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero__backdrop" aria-hidden="true"></div>
+    <div class="hero__scrim" aria-hidden="true"></div>
+    <div class="container hero__grid">
+      <div class="hero__copy">
+        <p class="eyebrow">Pelagic Temperament Index</p>
+        <h1>Which shark moves through the world like you?</h1>
+        <p class="hero__lede">A twelve-question behavioral assessment grounded in real marine ecology. Discover the species that mirrors how you lead, navigate uncertainty, and connect — from sunlit coral reefs to the pelagic open sea.</p>
+        <div class="hero__actions">
+          <a href="pages/quiz.html" class="btn btn--primary">Start the Assessment</a>
+          <a href="pages/encyclopedia.html" class="btn btn--ghost">Explore the Field Guide</a>
+        </div>
+        <p class="hero__note">
+          <span class="hero__note-dot" aria-hidden="true"></span>
+          <span>~3 minutes</span>
+          <span>&middot;</span>
+          <span>12 scenario prompts</span>
+          <span>&middot;</span>
+          <span>100% local in browser</span>
+        </p>
+      </div>
+
+      <div class="hero__visual" id="heroVisualSlot"></div>
+    </div>
+  </section>
+
+  <section class="metrics-strip" aria-label="Assessment overview">
+    <div class="container metrics-strip__grid">
+      <div class="metric-cell">
+        <div class="metric-cell__value">08</div>
+        <div class="metric-cell__label">Documented Species</div>
+      </div>
+      <div class="metric-cell">
+        <div class="metric-cell__value">12</div>
+        <div class="metric-cell__label">Weighted Scenarios</div>
+      </div>
+      <div class="metric-cell">
+        <div class="metric-cell__value">1%</div>
+        <div class="metric-cell__label">Abyssal Rare Odds</div>
+      </div>
+      <div class="metric-cell">
+        <div class="metric-cell__value">Local</div>
+        <div class="metric-cell__label">Zero Tracking &middot; No Sign-Up</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Methodology</p>
+        <h2>Three steps from answers to dossier</h2>
+        <p>Every response maps across balanced behavioral weights so no single species dominates the scoring curve.</p>
+      </div>
+      <div class="steps-grid">
+        <div class="step-item">
+          <span class="step-item__num">01 / ASSESSMENT</span>
+          <h3>Answer twelve scenarios</h3>
+          <p>Respond instinctively to realistic situations about leadership, conflict, risk, curiosity, and social energy. Keyboard shortcuts are built in for rapid navigation.</p>
+        </div>
+        <div class="step-item">
+          <span class="step-item__num">02 / CALIBRATION</span>
+          <h3>Weighted species scoring</h3>
+          <p>Our local scoring engine tallies raw points and normalized affinity percentages across all eight archetypes, with deterministic tie-breaking.</p>
+        </div>
+        <div class="step-item">
+          <span class="step-item__num">03 / DOSSIER</span>
+          <h3>Full biological profile</h3>
+          <p>Receive an illustrated breakdown showing how every species scored, paired with real depth ranges, IUCN status, anatomy facts, and logbook history.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--bordered">
+    <div class="container">
+      <div class="section-head section-head--split">
+        <div class="section-head__copy">
+          <p class="eyebrow">Species Index</p>
+          <h2>Eight ocean temperaments</h2>
+          <p>Explore every documented shark in the assessment — click any plate to open its biological dossier in the encyclopedia.</p>
+        </div>
+        <a href="pages/encyclopedia.html" class="btn btn--ghost btn--sm">View All Species &rarr;</a>
+      </div>
+      <div class="species-editorial-grid" id="showcaseGrid"></div>
+    </div>
+  </section>
+
+  <section class="abyss-band">
+    <div class="abyss-band__particles" id="rareParticles" aria-hidden="true"></div>
+    <div class="container abyss-band__inner">
+      <div>
+        <p class="eyebrow" style="color:#DFB2CB;">Unclassified Deep-Sea Specimen</p>
+        <h2>Beneath the sunlit zone, something far rarer swims.</h2>
+        <p>Every completed assessment triggers an independent cryptographic draw completely separate from your quiz answers. One out of every hundred visitors surfaces a classified abyssal species not listed in the public field guide.</p>
+        <a href="pages/quiz.html" class="btn btn--rare">Take the Assessment</a>
+      </div>
+      <div class="abyss-odds">
+        <span class="abyss-odds__label">Encounter Probability</span>
+        <div class="abyss-odds__value">1 / 100</div>
+        <span class="abyss-odds__sub">Independent roll per completed quiz. Unlocks inside your encyclopedia once discovered.</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="site-footer__grid">
+      <div>
+        <a href="index.html" class="brand">
+          <svg class="brand__mark" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="18" cy="18" r="16" stroke="currentColor" stroke-width="1.25" opacity="0.5"/>
+            <path d="M9 23.5C13 22 15.5 15.5 19.5 9.5C19.8 14.2 21.8 19.5 27 23.5C22.2 22.4 14.8 22.4 9 23.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M8 26.5C12.5 25.2 23.5 25.2 28 26.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity="0.7"/>
+          </svg>
+          <span class="brand__text">
+            <span class="brand__name">Shark Persona</span>
+            <span class="brand__sub">Marine Field Study</span>
+          </span>
+        </a>
+        <p class="footer-brand__desc">An interactive marine temperament assessment and species guide. Runs completely offline in your browser with zero external requests or data collection.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="pages/quiz.html">Take the Assessment</a></li>
+          <li><a href="pages/encyclopedia.html">Shark Encyclopedia</a></li>
+          <li><a href="pages/history.html">Discovery Logbook</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Project</h4>
+        <ul>
+          <li><a href="README.md">Documentation (README)</a></li>
+          <li><a href="pages/results.html">Latest Result</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>Shark Persona &middot; HTML5 / CSS3 / Vanilla JS</span>
+      <span>All results stored locally on this device</span>
+    </div>
+  </div>
+</footer>
+
+<div id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+
+<script src="data/sharks.js"></script>
+<script src="js/icons.js"></script>
+<script src="js/home.js"></script>
+<script src="js/nav.js"></script>
+</body>
+</html>
