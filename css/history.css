@@ -1,0 +1,257 @@
+/* ==========================================================================
+   SHARK PERSONA — EXPEDITION LOGBOOK (HISTORY)
+   ========================================================================== */
+
+.history-page {
+  padding-block: clamp(2.5rem, 5vw, 4.5rem) clamp(4.5rem, 7vw, 6.5rem);
+}
+
+.history-top {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 2.25rem;
+}
+
+.history-top .section-head {
+  margin-bottom: 0;
+}
+
+/* KPI strip */
+.log-kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--hairline);
+  margin-bottom: 1.65rem;
+}
+
+.log-kpi {
+  padding: 1.5rem 1.25rem;
+  border-right: 1px solid var(--hairline);
+}
+
+.log-kpi:first-child { padding-left: 0; }
+.log-kpi:last-child { border-right: none; padding-right: 0; }
+
+.log-kpi__label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-400);
+  margin-bottom: 0.4rem;
+}
+
+.log-kpi__value {
+  font-family: var(--font-display);
+  font-size: clamp(1.65rem, 2.4vw, 2.15rem);
+  color: var(--ink-100);
+  line-height: 1.1;
+}
+
+.log-kpi__value--text {
+  font-size: clamp(1.2rem, 1.8vw, 1.5rem);
+}
+
+.log-kpi--rare .log-kpi__value {
+  color: var(--rare-200);
+}
+
+/* Collection progress bar */
+.collection-bar {
+  margin-bottom: 2rem;
+  padding: 1.15rem 1.35rem;
+  border: 1px solid var(--hairline);
+  background: var(--navy-900);
+}
+
+.collection-bar__head {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.85rem;
+  color: var(--ink-200);
+  margin-bottom: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.collection-bar__head .mono-num {
+  font-size: 0.76rem;
+  color: var(--aqua-300);
+}
+
+.collection-bar__track {
+  height: 5px;
+  background: rgba(164, 204, 222, 0.12);
+  overflow: hidden;
+}
+
+.collection-bar__fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--aqua-500), var(--aqua-200));
+  transition: width 550ms var(--ease-out);
+}
+
+/* Grouped logbook entries */
+.log-group {
+  margin-top: 2.5rem;
+}
+
+.log-group__title {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-300);
+  padding-bottom: 0.65rem;
+  margin-bottom: 1.35rem;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.log-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.35rem;
+}
+
+.log-entry {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--hairline);
+  background: var(--navy-900);
+  overflow: hidden;
+  transition: border-color var(--t-fast);
+}
+
+.log-entry:hover {
+  border-color: var(--hairline-accent);
+}
+
+.log-entry--rare {
+  border-color: rgba(223, 178, 203, 0.34);
+  background: #130B16;
+}
+
+.log-entry--rare:hover {
+  border-color: var(--rare-300);
+}
+
+.log-entry__media {
+  position: relative;
+  display: block;
+  overflow: hidden;
+}
+
+.log-entry__media:hover .shark-media__img {
+  transform: scale(1.04);
+}
+
+.log-entry__badge {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+}
+
+.log-entry__body {
+  padding: 1.2rem 1.3rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.log-entry__meta {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--ink-400);
+  margin-bottom: 0.45rem;
+}
+
+.log-entry__body h3 {
+  font-size: 1.28rem;
+  margin-bottom: 0.18rem;
+}
+
+.log-entry__archetype {
+  font-size: 0.88rem;
+  color: var(--aqua-300);
+  margin-bottom: 1.15rem;
+  flex: 1;
+}
+
+.log-entry--rare .log-entry__archetype {
+  color: var(--rare-300);
+}
+
+.log-entry__actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--hairline);
+}
+
+.log-entry__link {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-200);
+}
+
+.log-entry__link:hover {
+  color: var(--aqua-200);
+}
+
+.log-entry__delete {
+  background: transparent;
+  border: none;
+  padding: 0;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-500);
+}
+
+.log-entry__delete:hover {
+  color: var(--danger-400);
+}
+
+.confirm-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+@media (max-width: 820px) {
+  .log-kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .log-kpi:nth-child(2) { border-right: none; }
+  .log-kpi:nth-child(1),
+  .log-kpi:nth-child(2) { border-bottom: 1px solid var(--hairline); }
+  .log-kpi:nth-child(3) { padding-left: 0; }
+}
+
+@media (max-width: 520px) {
+  .log-kpis {
+    grid-template-columns: 1fr;
+  }
+
+  .log-kpi {
+    padding-inline: 0;
+    border-right: none;
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  .log-kpi:last-child { border-bottom: none; }
+}

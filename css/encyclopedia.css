@@ -1,0 +1,459 @@
+/* ==========================================================================
+   SHARK PERSONA — MARINE ENCYCLOPEDIA & SPECIMEN MODAL
+   ========================================================================== */
+
+.encyclopedia-page {
+  padding-block: clamp(2.5rem, 5vw, 4.5rem) clamp(4.5rem, 7vw, 6.5rem);
+}
+
+.rare-unlock-note {
+  margin-bottom: 1.75rem;
+  padding: 0.9rem 1.2rem;
+  border: 1px solid rgba(223, 178, 203, 0.36);
+  background: rgba(24, 12, 26, 0.65);
+  color: var(--rare-200);
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.encyclopedia-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.15rem;
+}
+
+.search-wrap {
+  position: relative;
+  flex: 1 1 280px;
+}
+
+.search-wrap svg {
+  position: absolute;
+  left: 0.95rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 17px;
+  height: 17px;
+  color: var(--ink-400);
+  pointer-events: none;
+}
+
+.search-input {
+  width: 100%;
+  height: 44px;
+  padding: 0 1rem 0 2.65rem;
+  background: var(--navy-900);
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--r-xs);
+  color: var(--ink-100);
+  font-size: 0.94rem;
+  transition: border-color var(--t-fast);
+}
+
+.search-input::placeholder {
+  color: var(--ink-500);
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--aqua-300);
+}
+
+.sort-select {
+  height: 44px;
+  padding: 0 2rem 0 0.9rem;
+  background: var(--navy-900);
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--r-xs);
+  color: var(--ink-200);
+  font-size: 0.88rem;
+}
+
+.view-toggle {
+  display: inline-flex;
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--r-xs);
+  overflow: hidden;
+  background: var(--navy-900);
+}
+
+.view-toggle button {
+  height: 42px;
+  padding: 0 0.95rem;
+  background: transparent;
+  border: none;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-400);
+  transition: background var(--t-fast), color var(--t-fast);
+}
+
+.view-toggle button + button {
+  border-left: 1px solid var(--hairline);
+}
+
+.view-toggle .view-toggle--active {
+  background: var(--navy-750);
+  color: var(--aqua-200);
+}
+
+.filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.filter-chip {
+  padding: 0.42rem 0.88rem;
+  background: transparent;
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-xs);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-300);
+  transition: background var(--t-fast), border-color var(--t-fast), color var(--t-fast);
+}
+
+.filter-chip:hover {
+  border-color: var(--hairline-strong);
+  color: var(--ink-100);
+}
+
+.filter-chip--active {
+  background: rgba(66, 174, 175, 0.16);
+  border-color: var(--aqua-300);
+  color: var(--aqua-200);
+}
+
+.filter-chip[data-filter="rare"].filter-chip--active {
+  background: rgba(192, 131, 166, 0.22);
+  border-color: var(--rare-300);
+  color: var(--rare-200);
+}
+
+.result-count {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-400);
+  margin-bottom: 1.35rem;
+}
+
+/* Grid view */
+.encyclopedia-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 1.5rem;
+}
+
+.species-card {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  text-align: left;
+  background: var(--navy-900);
+  border: 1px solid var(--hairline);
+  overflow: hidden;
+  transition: border-color var(--t-med) var(--ease-std), transform var(--t-med) var(--ease-out);
+}
+
+.species-card:hover {
+  border-color: var(--hairline-accent);
+  transform: translateY(-3px);
+}
+
+.species-card:hover .shark-media__img {
+  transform: scale(1.04);
+}
+
+.species-card--rare {
+  border-color: rgba(223, 178, 203, 0.34);
+  background: #130B16;
+}
+
+.species-card--rare:hover {
+  border-color: var(--rare-300);
+}
+
+.species-card__media {
+  position: relative;
+  overflow: hidden;
+}
+
+.species-card__badge {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  padding: 0.22rem 0.56rem;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-100);
+  background: rgba(4, 10, 18, 0.8);
+  border: 1px solid rgba(164, 204, 222, 0.28);
+  backdrop-filter: blur(6px);
+}
+
+.species-card__badge--rare {
+  border-color: rgba(223, 178, 203, 0.55);
+  color: var(--rare-200);
+}
+
+.species-card__body {
+  padding: 1.25rem 1.35rem 1.35rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.species-card__sci {
+  font-style: italic;
+  font-size: 0.78rem;
+  color: var(--ink-400);
+  margin-bottom: 0.28rem;
+}
+
+.species-card__name {
+  font-size: 1.32rem;
+  margin-bottom: 0.2rem;
+}
+
+.species-card__title {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--aqua-300);
+  margin-bottom: 0.65rem;
+}
+
+.species-card--rare .species-card__title {
+  color: var(--rare-300);
+}
+
+.species-card__tagline {
+  font-size: 0.9rem;
+  color: var(--ink-300);
+  line-height: 1.5;
+  margin-bottom: 1.15rem;
+  flex: 1;
+}
+
+.species-card__meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--hairline);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--ink-400);
+}
+
+/* List view */
+.encyclopedia-list {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--hairline);
+}
+
+.species-row {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 132px minmax(0, 1fr) 170px 28px;
+  align-items: center;
+  gap: 1.35rem;
+  padding: 1rem 0.75rem;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--hairline);
+  text-align: left;
+  transition: background var(--t-fast);
+}
+
+.species-row:hover {
+  background: rgba(14, 34, 56, 0.45);
+}
+
+.species-row--rare:hover {
+  background: rgba(34, 18, 39, 0.55);
+}
+
+.species-row__heading {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.2rem;
+}
+
+.species-row__heading h3 {
+  font-size: 1.2rem;
+}
+
+.species-row__sci {
+  font-style: italic;
+  font-size: 0.8rem;
+  color: var(--ink-400);
+}
+
+.species-row__desc {
+  font-size: 0.9rem;
+  color: var(--ink-300);
+}
+
+.species-row__spec {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.25rem;
+}
+
+.species-row__status {
+  font-size: 0.76rem;
+  color: var(--aqua-300);
+}
+
+.species-row--rare .species-row__status {
+  color: var(--rare-300);
+}
+
+.species-row__arrow {
+  color: var(--ink-400);
+  text-align: right;
+}
+
+/* Detail Modal Content */
+.modal-media {
+  position: relative;
+}
+
+.shark-media--modal {
+  aspect-ratio: 16 / 8.5;
+}
+
+.modal-media__badge {
+  position: absolute;
+  bottom: 1rem;
+  left: 1.5rem;
+}
+
+.modal-content {
+  padding: 1.75rem 2rem 2.25rem;
+}
+
+.modal-content__sci {
+  font-style: italic;
+  font-size: 0.9rem;
+  color: var(--aqua-300);
+  margin-bottom: 0.25rem;
+}
+
+.modal-content h2 {
+  font-size: clamp(1.9rem, 3vw, 2.45rem);
+  margin-bottom: 0.35rem;
+}
+
+.modal-content__archetype {
+  color: var(--ink-300);
+  font-size: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.modal-specs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--hairline);
+  margin-bottom: 1.5rem;
+}
+
+.modal-specs .spec-item {
+  padding: 1rem 0.85rem;
+}
+
+.modal-specs .spec-item:first-child { padding-left: 0; }
+.modal-specs .spec-item:last-child { padding-right: 0; }
+
+.modal-specs .spec-item__value {
+  font-size: 1.02rem;
+}
+
+.modal-cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.modal-content h4 {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--aqua-300);
+  margin-bottom: 0.45rem;
+}
+
+.modal-content p {
+  font-size: 0.95rem;
+  color: var(--ink-200);
+  line-height: 1.65;
+}
+
+.modal-section {
+  margin-top: 1.45rem;
+}
+
+.modal-facts {
+  margin: 0.5rem 0 0;
+  padding-left: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  color: var(--ink-200);
+  font-size: 0.94rem;
+}
+
+@media (max-width: 780px) {
+  .species-row {
+    grid-template-columns: 96px minmax(0, 1fr) 24px;
+    gap: 1rem;
+  }
+
+  .species-row__thumb .shark-media--thumb {
+    width: 96px;
+  }
+
+  .species-row__spec {
+    display: none;
+  }
+
+  .modal-specs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .modal-specs .spec-item:nth-child(2) { border-right: none; }
+  .modal-specs .spec-item:nth-child(1),
+  .modal-specs .spec-item:nth-child(2) { border-bottom: 1px solid var(--hairline); }
+  .modal-specs .spec-item:nth-child(3) { padding-left: 0; }
+
+  .modal-cols {
+    grid-template-columns: 1fr;
+  }
+
+  .modal-content {
+    padding: 1.35rem 1.35rem 1.75rem;
+  }
+}
