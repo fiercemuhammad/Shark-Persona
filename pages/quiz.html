@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Assessment — Shark Persona</title>
+  <meta name="description" content="Complete the twelve-question behavioral assessment to discover which shark species matches your temperament.">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/quiz.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Ccircle cx='18' cy='18' r='17' fill='%23071220'/%3E%3Cpath d='M9 23.5C13 22 15.5 15.5 19.5 9.5C19.8 14.2 21.8 19.5 27 23.5Z' fill='%2342AEAF'/%3E%3C/svg%3E">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a href="../index.html" class="brand" aria-label="Shark Persona home">
+      <svg class="brand__mark" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="18" cy="18" r="16" stroke="currentColor" stroke-width="1.25" opacity="0.5"/>
+        <path d="M9 23.5C13 22 15.5 15.5 19.5 9.5C19.8 14.2 21.8 19.5 27 23.5C22.2 22.4 14.8 22.4 9 23.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+        <path d="M8 26.5C12.5 25.2 23.5 25.2 28 26.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity="0.7"/>
+      </svg>
+      <span class="brand__text">
+        <span class="brand__name">Shark Persona</span>
+        <span class="brand__sub">Marine Field Study</span>
+      </span>
+    </a>
+
+    <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="siteNav">
+      <span class="nav-toggle__bars" aria-hidden="true"><span></span><span></span><span></span></span>
+      Menu
+    </button>
+
+    <nav class="site-nav" id="siteNav" aria-label="Primary navigation">
+      <a href="../index.html">Overview</a>
+      <a href="encyclopedia.html">Encyclopedia</a>
+      <a href="history.html">Logbook</a>
+      <a href="quiz.html" class="nav-cta" aria-current="page">Take Assessment</a>
+    </nav>
+  </div>
+</header>
+
+<main class="quiz-page">
+  <div class="container">
+    <div class="quiz-header">
+      <p class="eyebrow">Behavioral Assessment</p>
+      <h1>Twelve scenarios. One match.</h1>
+      <p>Choose the response that feels most true to how you naturally operate — not the idealized version. You can jump between questions at any time.</p>
+    </div>
+
+    <div class="quiz-layout">
+      <aside class="quiz-rail" aria-label="Question progress">
+        <div class="quiz-rail__top">
+          <span class="quiz-rail__title">Progress</span>
+          <span class="quiz-rail__count mono-num" id="answeredCount">0 / 12</span>
+        </div>
+        <div class="rail-steps" id="questionDots"></div>
+        <p class="quiz-rail__keys">
+          Shortcuts: <kbd>1</kbd>&ndash;<kbd>4</kbd> select &middot; <kbd>&larr;</kbd>/<kbd>&rarr;</kbd> move &middot; <kbd>Enter</kbd> continue.
+        </p>
+      </aside>
+
+      <div>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <p class="progress-meta" id="progressLabel">
+          <span>Question 1 of 12</span>
+          <span>0% answered</span>
+        </p>
+
+        <section class="quiz-sheet fade-in" id="quizCard" role="radiogroup" aria-labelledby="questionPrompt">
+          <div class="quiz-sheet__meta">
+            <span class="quiz-sheet__category" id="categoryLabel">Teamwork</span>
+            <span class="quiz-sheet__num" id="questionNumber">01</span>
+          </div>
+          <h2 id="questionPrompt">Loading question&hellip;</h2>
+          <div class="options-list" id="optionsList"></div>
+          <p class="validation-msg" id="validationMsg" role="alert"></p>
+
+          <div class="quiz-actions">
+            <button type="button" class="btn btn--ghost" id="prevBtn">&larr; Previous</button>
+            <div class="quiz-actions__right">
+              <button type="button" class="btn btn--primary" id="nextBtn">Next Question &rarr;</button>
+              <button type="button" class="btn btn--primary" id="submitBtn" style="display:none;">Reveal My Shark</button>
+            </div>
+          </div>
+        </section>
+
+        <div class="quiz-foot-note">
+          <span>Scored entirely in your browser &middot; Nothing leaves this device</span>
+          <button type="button" class="text-link-btn" id="resetQuizBtn">Reset Answers</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<div class="processing-veil" id="processingVeil" aria-hidden="true" role="status">
+  <div class="processing-veil__bar"></div>
+  <span class="processing-veil__label">Calibrating species affinity&hellip;</span>
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="site-footer__grid">
+      <div>
+        <a href="../index.html" class="brand">
+          <svg class="brand__mark" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="18" cy="18" r="16" stroke="currentColor" stroke-width="1.25" opacity="0.5"/>
+            <path d="M9 23.5C13 22 15.5 15.5 19.5 9.5C19.8 14.2 21.8 19.5 27 23.5C22.2 22.4 14.8 22.4 9 23.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M8 26.5C12.5 25.2 23.5 25.2 28 26.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity="0.7"/>
+          </svg>
+          <span class="brand__text">
+            <span class="brand__name">Shark Persona</span>
+            <span class="brand__sub">Marine Field Study</span>
+          </span>
+        </a>
+        <p class="footer-brand__desc">Balanced twelve-question assessment calibrated across eight distinct marine archetypes plus one rare deep-sea anomaly.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="../index.html">Overview</a></li>
+          <li><a href="encyclopedia.html">Shark Encyclopedia</a></li>
+          <li><a href="history.html">Discovery Logbook</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Privacy</h4>
+        <ul>
+          <li>All responses stay inside local storage on this device.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>Shark Persona &middot; Marine Temperament Assessment</span>
+      <span>Offline-compatible</span>
+    </div>
+  </div>
+</footer>
+
+<div id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+
+<script src="../data/sharks.js"></script>
+<script src="../js/questions.js"></script>
+<script src="../js/scoring.js"></script>
+<script src="../js/storage.js"></script>
+<script src="../js/toast.js"></script>
+<script src="../js/rare-shark.js"></script>
+<script src="../js/quiz.js"></script>
+<script src="../js/nav.js"></script>
+</body>
+</html>

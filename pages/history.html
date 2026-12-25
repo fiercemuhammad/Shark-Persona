@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Discovery Logbook — Shark Persona</title>
+  <meta name="description" content="Review your saved Shark Persona assessment history, species completion progress, and rare abyssal sightings.">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/history.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Ccircle cx='18' cy='18' r='17' fill='%23071220'/%3E%3Cpath d='M9 23.5C13 22 15.5 15.5 19.5 9.5C19.8 14.2 21.8 19.5 27 23.5Z' fill='%2342AEAF'/%3E%3C/svg%3E">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a href="../index.html" class="brand" aria-label="Shark Persona home">
+      <svg class="brand__mark" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="18" cy="18" r="16" stroke="currentColor" stroke-width="1.25" opacity="0.5"/>
+        <path d="M9 23.5C13 22 15.5 15.5 19.5 9.5C19.8 14.2 21.8 19.5 27 23.5C22.2 22.4 14.8 22.4 9 23.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+        <path d="M8 26.5C12.5 25.2 23.5 25.2 28 26.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity="0.7"/>
+      </svg>
+      <span class="brand__text">
+        <span class="brand__name">Shark Persona</span>
+        <span class="brand__sub">Marine Field Study</span>
+      </span>
+    </a>
+
+    <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="siteNav">
+      <span class="nav-toggle__bars" aria-hidden="true"><span></span><span></span><span></span></span>
+      Menu
+    </button>
+
+    <nav class="site-nav" id="siteNav" aria-label="Primary navigation">
+      <a href="../index.html">Overview</a>
+      <a href="encyclopedia.html">Encyclopedia</a>
+      <a href="history.html" aria-current="page">Logbook</a>
+      <a href="quiz.html" class="nav-cta">Take Assessment</a>
+    </nav>
+  </div>
+</header>
+
+<main class="history-page">
+  <div class="container">
+    <div class="history-top">
+      <div class="section-head">
+        <p class="eyebrow">Saved on this device</p>
+        <h1>Discovery Logbook</h1>
+        <p>Every completed assessment is archived locally in your browser so you can track species matches over time.</p>
+      </div>
+      <button type="button" class="btn btn--danger btn--sm" id="clearHistoryBtn" hidden>Clear All History</button>
+    </div>
+
+    <div id="historyStats"></div>
+
+    <div class="filter-row" id="historyFilters" role="group" aria-label="Filter saved results" hidden>
+      <button type="button" class="filter-chip history-filter-chip filter-chip--active" data-filter="all">All Logs</button>
+      <button type="button" class="filter-chip history-filter-chip" data-filter="standard">Standard Species</button>
+      <button type="button" class="filter-chip history-filter-chip" data-filter="rare">Rare Sightings</button>
+    </div>
+
+    <div id="historyRoot"></div>
+  </div>
+</main>
+
+<div class="modal" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle" aria-hidden="true">
+  <div class="modal__panel modal__panel--sm">
+    <h3 id="confirmTitle" style="margin-bottom:0.6rem;">Clear discovery logbook?</h3>
+    <p style="color:var(--ink-300); font-size:0.94rem;">This permanently deletes every saved quiz result from this browser's local storage. This action cannot be undone.</p>
+    <div class="confirm-actions">
+      <button type="button" class="btn btn--ghost btn--sm" id="cancelClearBtn">Cancel</button>
+      <button type="button" class="btn btn--danger btn--sm" id="confirmClearBtn">Delete Everything</button>
+    </div>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="site-footer__grid">
+      <div>
+        <a href="../index.html" class="brand">
+          <svg class="brand__mark" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="18" cy="18" r="16" stroke="currentColor" stroke-width="1.25" opacity="0.5"/>
+            <path d="M9 23.5C13 22 15.5 15.5 19.5 9.5C19.8 14.2 21.8 19.5 27 23.5C22.2 22.4 14.8 22.4 9 23.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M8 26.5C12.5 25.2 23.5 25.2 28 26.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity="0.7"/>
+          </svg>
+          <span class="brand__text">
+            <span class="brand__name">Shark Persona</span>
+            <span class="brand__sub">Marine Field Study</span>
+          </span>
+        </a>
+        <p class="footer-brand__desc">History never leaves your device. Clearing browser data or clicking Clear All History resets your logbook.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="../index.html">Overview</a></li>
+          <li><a href="quiz.html">Take the Assessment</a></li>
+          <li><a href="encyclopedia.html">Shark Encyclopedia</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Storage</h4>
+        <ul>
+          <li>Up to 100 local assessment records.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>Shark Persona &middot; Discovery Logbook</span>
+      <span>Offline-compatible</span>
+    </div>
+  </div>
+</footer>
+
+<div id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+
+<script src="../data/sharks.js"></script>
+<script src="../js/icons.js"></script>
+<script src="../js/storage.js"></script>
+<script src="../js/toast.js"></script>
+<script src="../js/history.js"></script>
+<script src="../js/nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Encyclopedia — Shark Persona</title>
+  <meta name="description" content="Browse, search, and filter every shark species in Shark Persona with real underwater photography and marine biology specs.">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/encyclopedia.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Ccircle cx='18' cy='18' r='17' fill='%23071220'/%3E%3Cpath d='M9 23.5C13 22 15.5 15.5 19.5 9.5C19.8 14.2 21.8 19.5 27 23.5Z' fill='%2342AEAF'/%3E%3C/svg%3E">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a href="../index.html" class="brand" aria-label="Shark Persona home">
+      <svg class="brand__mark" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="18" cy="18" r="16" stroke="currentColor" stroke-width="1.25" opacity="0.5"/>
+        <path d="M9 23.5C13 22 15.5 15.5 19.5 9.5C19.8 14.2 21.8 19.5 27 23.5C22.2 22.4 14.8 22.4 9 23.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+        <path d="M8 26.5C12.5 25.2 23.5 25.2 28 26.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity="0.7"/>
+      </svg>
+      <span class="brand__text">
+        <span class="brand__name">Shark Persona</span>
+        <span class="brand__sub">Marine Field Study</span>
+      </span>
+    </a>
+
+    <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="siteNav">
+      <span class="nav-toggle__bars" aria-hidden="true"><span></span><span></span><span></span></span>
+      Menu
+    </button>
+
+    <nav class="site-nav" id="siteNav" aria-label="Primary navigation">
+      <a href="../index.html">Overview</a>
+      <a href="encyclopedia.html" aria-current="page">Encyclopedia</a>
+      <a href="history.html">Logbook</a>
+      <a href="quiz.html" class="nav-cta">Take Assessment</a>
+    </nav>
+  </div>
+</header>
+
+<main class="encyclopedia-page">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Digital Field Guide</p>
+      <h1>Shark Encyclopedia</h1>
+      <p>Search by common name, scientific binomial, habitat, or conservation status. Select any species to open its full biological dossier.</p>
+    </div>
+
+    <div class="rare-unlock-note" id="rareUnlockNote" hidden>
+      <span class="badge badge--rare"><span class="badge__dot"></span>Unlocked</span>
+      <span>Your rare abyssal discovery is now permanently cataloged in this field guide.</span>
+    </div>
+
+    <div class="encyclopedia-toolbar">
+      <div class="search-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"/>
+          <path d="M21 21l-4.3-4.3"/>
+        </svg>
+        <input type="search" class="search-input" id="searchInput" placeholder="Search species, habitat, diet, or status&hellip;" aria-label="Search shark species">
+      </div>
+
+      <select class="sort-select" id="sortSelect" aria-label="Sort species">
+        <option value="default">Sort: Featured Order</option>
+        <option value="name">Sort: Name (A&ndash;Z)</option>
+        <option value="archetype">Sort: Archetype</option>
+      </select>
+
+      <div class="view-toggle" role="group" aria-label="View mode">
+        <button type="button" data-view="grid" class="view-toggle--active" aria-pressed="true">Grid</button>
+        <button type="button" data-view="list" aria-pressed="false">List</button>
+      </div>
+    </div>
+
+    <div class="filter-row" role="group" aria-label="Filter by temperament">
+      <button type="button" class="filter-chip filter-chip--active" data-filter="all">All Species</button>
+      <button type="button" class="filter-chip" data-filter="strategic">Strategic</button>
+      <button type="button" class="filter-chip" data-filter="fast">Fast &amp; Bold</button>
+      <button type="button" class="filter-chip" data-filter="social">Social</button>
+      <button type="button" class="filter-chip" data-filter="curious">Curious</button>
+      <button type="button" class="filter-chip" data-filter="calm">Calm</button>
+      <button type="button" class="filter-chip" data-filter="rare" hidden>Abyssal Rare</button>
+    </div>
+
+    <p class="result-count" id="resultCount" aria-live="polite"></p>
+    <div id="encyclopediaGrid" class="encyclopedia-grid"></div>
+  </div>
+</main>
+
+<div class="modal" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+  <div class="modal__panel">
+    <button type="button" class="modal__close" id="modalClose" aria-label="Close specimen dossier">&times;</button>
+    <div id="detailBody"></div>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="site-footer__grid">
+      <div>
+        <a href="../index.html" class="brand">
+          <svg class="brand__mark" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="18" cy="18" r="16" stroke="currentColor" stroke-width="1.25" opacity="0.5"/>
+            <path d="M9 23.5C13 22 15.5 15.5 19.5 9.5C19.8 14.2 21.8 19.5 27 23.5C22.2 22.4 14.8 22.4 9 23.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M8 26.5C12.5 25.2 23.5 25.2 28 26.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity="0.7"/>
+          </svg>
+          <span class="brand__text">
+            <span class="brand__name">Shark Persona</span>
+            <span class="brand__sub">Marine Field Study</span>
+          </span>
+        </a>
+        <p class="footer-brand__desc">Marine ecology reference compiled from general shark biology knowledge. Supports direct deep-links via <code>#species-id</code>.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="../index.html">Overview</a></li>
+          <li><a href="quiz.html">Take the Assessment</a></li>
+          <li><a href="history.html">Discovery Logbook</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Deep Links</h4>
+        <ul>
+          <li><a href="#great_white">Great White Shark</a></li>
+          <li><a href="#hammerhead">Hammerhead Shark</a></li>
+          <li><a href="#whale">Whale Shark</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>Shark Persona &middot; Digital Marine Encyclopedia</span>
+      <span>Offline-compatible</span>
+    </div>
+  </div>
+</footer>
+
+<div id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+
+<script src="../data/sharks.js"></script>
+<script src="../js/icons.js"></script>
+<script src="../js/storage.js"></script>
+<script src="../js/toast.js"></script>
+<script src="../js/encyclopedia.js"></script>
+<script src="../js/nav.js"></script>
+</body>
+</html>
